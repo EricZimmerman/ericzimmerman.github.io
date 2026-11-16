@@ -10,6 +10,12 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
 ⌨️ command line tool &nbsp; 🖥️ GUI &nbsp; 📚 library &nbsp; 📜 script &nbsp; ⚡ speed or memory
 
+## 🚀 2026.11 (November 2026)
+
+### 📜 Get-ZimmermanTools
+
+- No more "Parameter 'NoTypeInformation' is obsolete" warning in PowerShell 7 when it saves the downloaded version information
+
 ## 🚀 2026.10 (October 2026)
 
 !!! note "In this release"
