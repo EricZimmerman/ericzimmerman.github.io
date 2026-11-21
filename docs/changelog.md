@@ -16,11 +16,16 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
     New options and columns from the Issues tracker: EvtxECmd recovers records from chunk slack and cleared logs (--rr), MFTECmd processes a folder of $MFTs (-d), writes JSON for every file type and decodes Recycle Bin $I files left in the $MFT, SumECmd searches -d recursively, and RECmd batch files get many more BinaryConvert conversions. New columns are always added at the end, and Timeline Explorer opens both the old and the new CSVs.
 
-| Program | Version | Program | Version |
-|--|--|--|--|
-| EvtxECmd | 2026.11.0 | RECmd | 2026.11.0 |
-| MFTECmd | 2026.11.0 | SumECmd | 2026.11.0 |
-| Timeline Explorer | 2026.11.0 | | |
+    Every tool that writes or reads CSVs moved to CsvHelper 34, a rewrite of the CSV library. Their CSV output is byte for byte what 2026.10 wrote (checked on the test collections), and Timeline Explorer loads CSVs about twice as fast with less memory.
+
+| Program | Version | Program | Version | Program | Version |
+|--|--|--|--|--|--|
+| AmcacheParser | 2026.11.0 | AppCompatCacheParser | 2026.11.0 | EvtxECmd | 2026.11.0 |
+| iisGeolocate | 2026.11.0 | JLECmd | 2026.11.0 | LECmd | 2026.11.0 |
+| MFTECmd | 2026.11.0 | PECmd | 2026.11.0 | RBCmd | 2026.11.0 |
+| RecentFileCacheParser | 2026.11.0 | RECmd | 2026.11.0 | SBECmd | 2026.11.0 |
+| ShellBags Explorer | 2026.11.0 | SQLECmd | 2026.11.0 | SrumECmd | 2026.11.0 |
+| SumECmd | 2026.11.0 | Timeline Explorer | 2026.11.0 | WxTCmd | 2026.11.0 |
 
 ### 📜 Get-ZimmermanTools
 
@@ -50,6 +55,8 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
 ### 🖥️ Timeline Explorer
 
+- ⚡ CSVs load about 2x faster with less memory (2.2 GB EvtxECmd CSV, 1.5M rows: 9.1 s → 4.1 s, 3.3 GB → 2.7 GB retained; a 313K-row MFTECmd CSV: 1.6 s → 0.8 s)
+- A CSV with a stray quote is read past it instead of stopping there, and times that end in Z stay in UTC, as written (they were converted to local time)
 - Opens the new MFTECmd (ResidentDataDecoded, $I30 ParentPath), SumECmd (SourceDirectory) and EvtxECmd --rr (Recovered) CSVs with their plugins; older CSVs still open as before
 - Ctrl+C copies the text selected in a value opened in the details pane (or a cell being edited) instead of the whole cell (Issues #267)
 
