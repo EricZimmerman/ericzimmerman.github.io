@@ -28,6 +28,7 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
 ### ⌨️ EvtxECmd
 
+- A damaged record no longer loses the rest of its chunk: reading goes on at the next record (as the Rust evtx parser does), and the damaged spot is reported
 - New --rr option: recovers event records left in chunk slack and in chunks emptied when a log was cleared. They come after the live records with a new Recovered column at the end (Slack, ClearedChunk, or AfterError for records after a damaged one); copies of live records are left out and the summary says how many and why. Records whose templates or names were overwritten are not used, so nothing is shown under the wrong field names (Issues #268)
 
 ### ⌨️ MFTECmd
