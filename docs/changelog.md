@@ -20,6 +20,7 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 |--|--|--|--|
 | EvtxECmd | 2026.11.0 | RECmd | 2026.11.0 |
 | MFTECmd | 2026.11.0 | SumECmd | 2026.11.0 |
+| Timeline Explorer | 2026.11.0 | | |
 
 ### 📜 Get-ZimmermanTools
 
@@ -49,6 +50,7 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 ### 🖥️ Timeline Explorer
 
 - Opens the new MFTECmd (ResidentDataDecoded, $I30 ParentPath), SumECmd (SourceDirectory) and EvtxECmd --rr (Recovered) CSVs with their plugins; older CSVs still open as before
+- Ctrl+C copies the text selected in a value opened in the details pane (or a cell being edited) instead of the whole cell (Issues #267)
 
 ## 🚀 2026.10 (October 2026)
 
