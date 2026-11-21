@@ -22,7 +22,7 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 |--|--|--|--|--|--|
 | AmcacheParser | 2026.11.0 | AppCompatCacheParser | 2026.11.0 | EvtxECmd | 2026.11.0 |
 | iisGeolocate | 2026.11.0 | JLECmd | 2026.11.0 | LECmd | 2026.11.0 |
-| MFTECmd | 2026.11.0 | PECmd | 2026.11.0 | RBCmd | 2026.11.0 |
+| MFTECmd | 2026.11.1 | PECmd | 2026.11.0 | RBCmd | 2026.11.0 |
 | RecentFileCacheParser | 2026.11.0 | RECmd | 2026.11.0 | SBECmd | 2026.11.0 |
 | ShellBags Explorer | 2026.11.0 | SQLECmd | 2026.11.0 | SrumECmd | 2026.11.0 |
 | SumECmd | 2026.11.0 | Timeline Explorer | 2026.11.0 | WxTCmd | 2026.11.0 |
@@ -40,6 +40,7 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
 - New -d option: every $MFT under a folder (named $MFT\*, searched recursively) goes into one CSV, JSON, bodyfile and file listing, with SourceFile saying which $MFT each row is from (Issues #109)
 - --json works for $Boot, $Secure:$SDS and $I30 (it asked for --csv, or for $Boot wrote nothing; Issues #263)
+- JSON has the names of enum values, as the CSV does: $MFT SiFlags (Hidden|System, not 6) and NameType (DosWindows, not 3), and $I30 NameType; the $I30 JSON also has ParentPath (empty) without -m (Issues #263, 2026.11.1)
 - -f $I30 -m $MFT: a new ParentPath column at the end has the path of the directory each index entry is in, as for $J (Issues #194)
 - New --mno option: with -m, the $MFT is only used for the paths and its CSV, JSON and bodyfile are not written (Issues #266, PR #63 by reece394)
 - New ResidentDataDecoded column at the end of the $MFT output: Recycle Bin $I files (original path, size, deletion time) are decoded from the FILE record, including free records left after the Recycle Bin was emptied (Issues #260); with --ir it also has UTF-16 text that ResidentDataASCII can't show (desktop.ini, .inf\_loc, ...)
