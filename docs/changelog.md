@@ -12,9 +12,43 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
 ## 🚀 2026.11 (November 2026)
 
+!!! note "In this release"
+
+    New options and columns from the Issues tracker: EvtxECmd recovers records from chunk slack and cleared logs (--rr), MFTECmd processes a folder of $MFTs (-d), writes JSON for every file type and decodes Recycle Bin $I files left in the $MFT, SumECmd searches -d recursively, and RECmd batch files get many more BinaryConvert conversions. New columns are always added at the end, and Timeline Explorer opens both the old and the new CSVs.
+
+| Program | Version | Program | Version |
+|--|--|--|--|
+| EvtxECmd | 2026.11.0 | RECmd | 2026.11.0 |
+| MFTECmd | 2026.11.0 | SumECmd | 2026.11.0 |
+
 ### 📜 Get-ZimmermanTools
 
 - No more "Parameter 'NoTypeInformation' is obsolete" warning in PowerShell 7 when it saves the downloaded version information
+
+### ⌨️ EvtxECmd
+
+- New --rr option: recovers event records left in chunk slack and in chunks emptied when a log was cleared. They come after the live records with a new Recovered column at the end (Slack, ClearedChunk, or AfterError for records after a damaged one); copies of live records are left out and the summary says how many and why. Records whose templates or names were overwritten are not used, so nothing is shown under the wrong field names (Issues #268)
+
+### ⌨️ MFTECmd
+
+- New -d option: every $MFT under a folder (named $MFT\*, searched recursively) goes into one CSV, JSON, bodyfile and file listing, with SourceFile saying which $MFT each row is from (Issues #109)
+- --json works for $Boot, $Secure:$SDS and $I30 (it asked for --csv, or for $Boot wrote nothing; Issues #263)
+- -f $I30 -m $MFT: a new ParentPath column at the end has the path of the directory each index entry is in, as for $J (Issues #194)
+- New --mno option: with -m, the $MFT is only used for the paths and its CSV, JSON and bodyfile are not written (Issues #266, PR #63 by reece394)
+- New ResidentDataDecoded column at the end of the $MFT output: Recycle Bin $I files (original path, size, deletion time) are decoded from the FILE record, including free records left after the Recycle Bin was emptied (Issues #260); with --ir it also has UTF-16 text that ResidentDataASCII can't show (desktop.ini, .inf\_loc, ...)
+
+### ⌨️ RECmd
+
+- Batch files have more BinaryConvert conversions: EpochMilliseconds, WebKit, MacAbsolute, DosTimeDate, DosDateTime, Ipv6, MacAddress, Guid (with the folder it names), Ascii, Unicode, ToBase64, FromBase64, Rot13, BigEndian, ProductKey and ProductKeyOld (#117); the list is in BatchExamples\!RECmdBatch.guide
+- BinaryConvert works on every value type: IP and SID were only converted for binary values, and a time kept as a string was read from the bytes of the text. SID conversion works on Linux too
+
+### ⌨️ SumECmd
+
+- -d is searched recursively: every folder with a SystemIdentity.mdb or Current.mdb (and its chained databases) under it is read, and all of them go into one set of CSVs with a new SourceDirectory column at the end (Issues #265, PR #12 by reece394)
+
+### 🖥️ Timeline Explorer
+
+- Opens the new MFTECmd (ResidentDataDecoded, $I30 ParentPath), SumECmd (SourceDirectory) and EvtxECmd --rr (Recovered) CSVs with their plugins; older CSVs still open as before
 
 ## 🚀 2026.10 (October 2026)
 
