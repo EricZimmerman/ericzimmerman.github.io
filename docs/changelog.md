@@ -31,7 +31,7 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 | Program | Version | Program | Version | Program | Version |
 |--|--|--|--|--|--|
 | AmcacheParser | 2026.11.0 | AppCompatCacheParser | 2026.11.0 | EvtxECmd | 2026.11.0 |
-| iisGeolocate | 2026.11.0 | JLECmd | 2026.11.0 | LECmd | 2026.11.0 |
+| iisGeolocate | 2026.11.0 | JLECmd | 2026.11.0 | LECmd | 2026.11.1 |
 | MFTECmd | 2026.11.1 | PECmd | 2026.11.0 | RBCmd | 2026.11.0 |
 | RecentFileCacheParser | 2026.11.0 | RECmd | 2026.11.0 | SBECmd | 2026.11.0 |
 | ShellBags Explorer | 2026.11.0 | SQLECmd | 2026.11.0 | SrumECmd | 2026.11.0 |
@@ -45,6 +45,13 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
 - A damaged record no longer loses the rest of its chunk: reading goes on at the next record (as the Rust evtx parser does), and the damaged spot is reported
 - New --rr option: recovers event records left in chunk slack and in chunks emptied when a log was cleared. They come after the live records with a new Recovered column at the end (Slack, ClearedChunk, or AfterError for records after a damaged one); copies of live records are left out and the summary says how many and why. Records whose templates or names were overwritten are not used, so nothing is shown under the wrong field names (Issues #268)
+
+### ⌨️ LECmd
+
+- An output that can't be written (a bad or read-only `--csv`, `--json`, `--xml` or `--html` folder) no longer empties or cancels the others: it is reported, the other outputs are written, and the run exits 1 (the CSV could be left empty) (2026.11.1)
+- The MAC vendor of a tracker block is found whatever line endings the build's copy of the vendor list has (with LF endings on Windows every MAC showed "(Unknown vendor)") (2026.11.1)
+- The console shows the ANSI environment variables and icon path when an environment block has no Unicode string, as the CSV does (2026.11.1)
+- `--html` on Linux and macOS: the output folder name has `_` for each `/` of the path, as for `\` (it made nested folders) (2026.11.1)
 
 ### ⌨️ MFTECmd
 
