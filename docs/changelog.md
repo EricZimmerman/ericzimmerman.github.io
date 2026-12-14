@@ -10,6 +10,16 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
 ⌨️ command line tool &nbsp; 🖥️ GUI &nbsp; 📚 library &nbsp; 📜 script &nbsp; ⚡ speed or memory
 
+## 🚀 2026.12 (December 2026)
+
+| Program | Version |
+|--|--|
+| EvtxECmd | 2026.12.0 |
+
+### ⌨️ EvtxECmd
+
+- Boolean values are read as the 4 bytes they are, as Windows does: only the first byte was checked, so some True values were shown as False (seen in IsBackgroundProcessing of GroupPolicy event 5126; evtx #281, PR #282 by jsibitoye)
+
 ## 🚀 2026.11 (November 2026)
 
 !!! note "In this release"
