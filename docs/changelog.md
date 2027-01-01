@@ -10,6 +10,50 @@ once (and kept current) with [Get-ZimmermanTools](https://download.ericzimmerman
 
 ⌨️ command line tool &nbsp; 🖥️ GUI &nbsp; 📚 library &nbsp; 📜 script &nbsp; ⚡ speed or memory
 
+## 🚀 2027.1 (January 2027)
+
+!!! note "In this release"
+
+    Every tool is rebuilt with its current libraries. In EvtxECmd, RECmd, SQLECmd and EZViewer that includes YamlDotNet 18.1.2, which fixes CVE-2026-142212. The tools below also have changes of their own.
+
+| Program | Version | Program | Version | Program | Version |
+|--|--|--|--|--|--|
+| AmcacheParser | 2027.1.1 | AppCompatCacheParser | 2027.1.1 | bstrings | 2027.1.1 |
+| EvtxECmd | 2027.1.1 | EZViewer | 2027.1.1 | Hasher | 2027.1.1 |
+| iisGeolocate | 2027.1.1 | JLECmd | 2027.1.1 | JumpList Explorer | 2027.1.1 |
+| LECmd | 2027.1.1 | MFTECmd | 2027.1.1 | MFTExplorer | 2027.1.1 |
+| PECmd | 2027.1.1 | RBCmd | 2027.1.1 | RecentFileCacheParser | 2027.1.1 |
+| RECmd | 2027.1.1 | Registry Explorer | 2027.1.1 | rla | 2027.1.1 |
+| SBECmd | 2027.1.1 | SDB Explorer | 2027.1.1 | ShellBags Explorer | 2027.1.1 |
+| SQLECmd | 2027.1.1 | SrumECmd | 2027.1.1 | SumECmd | 2027.1.1 |
+| TimeApp | 2027.1.1 | Timeline Explorer | 2027.1.1 | VSCMount | 2027.1.1 |
+| WxTCmd | 2027.1.1 | XWFIM | 2027.1.1 | | |
+
+### ⌨️ bstrings
+
+- New built in pattern nano (--lr nano) finds Nano (XNO) wallet addresses, both nano_ and the older xrb_ (bstrings #33, PR #34 by dhyabi2)
+
+### ⌨️ EvtxECmd
+
+- The summary warns when chunks were skipped because their signature is damaged; only --trace showed it (evtx #284)
+- A last record that is cut off by the end of the file is reported, without a row of event ID 0 and a 1601 date (evtx #284)
+
+### ⌨️ RECmd
+
+- Batch mode: the plugin detail files (CSV and JSON) have a new last column, HivePath, so rows can be told apart when --csvf or --jsonf puts several hives in one file (RECmd #127)
+
+### ⌨️ SrumECmd
+
+- Repairing a dirty database with esentutl /p no longer holds a run up for 30 minutes: it is stopped when it does nothing for a minute, or after 5 minutes. A message says when a repair starts (Issues #270)
+
+### ⌨️ SumECmd
+
+- Repairing a dirty database with esentutl /p no longer holds a run up for 30 minutes: it is stopped when it does nothing for a minute, or after 5 minutes. A message says when a repair starts (Issues #270)
+
+### 🖥️ Timeline Explorer
+
+- RECmd's plugin CSVs with the new HivePath column open with their own layouts, as the older ones do
+
 ## 🚀 2026.12 (December 2026)
 
 | Program | Version |
